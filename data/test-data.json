@@ -1,0 +1,7 @@
+{
+  "checkout": {
+    "firstNames": ["John", "Emma", "James", "Olivia"],
+    "lastNames": ["Doe", "Smith", "Brown", "Taylor"],
+    "zipCodes": ["12345", "10001", "90210", "60601"]
+  }
+}

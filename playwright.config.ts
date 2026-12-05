@@ -33,14 +33,16 @@ export default defineConfig({
   testDir: './tests',
   /* Global setup: Authenticate once and save state for all tests */
   globalSetup: require.resolve('./global-setup.ts'),
-  /* Run tests sequentially to maintain single session integrity */
-  fullyParallel: false,
+  /* Run each test independently in a separate browser context */
+  fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Use single worker for sequential execution with consistent session state */
-  workers: 1,
+  /* Balance parallel contexts against Chromium resource usage */
+  workers: process.env.PARALLEL_WORKERS
+    ? Number.parseInt(process.env.PARALLEL_WORKERS, 10)
+    : 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['list'], // Shows test progress in terminal
