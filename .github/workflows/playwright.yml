@@ -16,6 +16,10 @@ jobs:
   test:
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      report_artifact_uploaded: ${{ steps.pages_artifact.outcome == 'success' }}
     env:
       CI: 'true'
       HEADED_MODE: 'false'
@@ -53,13 +57,23 @@ jobs:
         continue-on-error: true
 
       - name: Generate Allure report
+        id: generate_allure
         if: always() && steps.dependencies.outcome == 'success'
         run: |
           if [ -d allure-results ] && find allure-results -type f -print -quit | grep -q .; then
             npm run report:gen
+            test -s allure-report/index.html
           else
-            echo "::warning::No Allure results were produced; skipping report generation."
+            echo "::error::No Allure results were produced; cannot generate the HTML report."
+            exit 1
           fi
+
+      - name: Upload Allure report for GitHub Pages
+        id: pages_artifact
+        if: always() && steps.generate_allure.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: allure-report/
 
       - name: Upload test and Allure artifacts
         if: always() && steps.dependencies.outcome == 'success'
@@ -76,3 +90,23 @@ jobs:
       - name: Fail workflow if tests failed
         if: steps.tests.outcome == 'failure'
         run: exit 1
+
+  deploy-report:
+    needs: test
+    if: always() && needs.test.outputs.report_artifact_uploaded == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Allure report to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Add report link to job summary
+        run: |
+          echo "## Allure report" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Open the generated Allure report](${{ steps.deployment.outputs.page_url }})" >> "$GITHUB_STEP_SUMMARY"
