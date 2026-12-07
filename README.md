@@ -93,22 +93,16 @@ npm run test
 
 ### Generate Allure Report
 ```bash
-npx allure generate allure-results -o allure-report --clean
+npm run report:gen
 ```
 
-### Open Allure Report
-```bash
-npx allure open allure-report
-```
+The generated `allure-report/index.html` is a standalone report. Open it directly in a browser; no local server or command is required.
 
-### Serve Allure Results
-```bash
-npm run report:serve
-```
+To view the CI report, download the `allure-report-html` artifact from the Actions run, extract the ZIP, and open `index.html` in a browser.
 
 ## GitHub Actions
 
-The workflow in `.github/workflows/playwright.yml` supports manual dispatch and runs on pushes to `feature/four-agent-qa-framework`. It uses headless mode with four workers, sets up Chrome and Java for Allure, publishes the generated HTML report to GitHub Pages, and uploads the Allure results and Playwright test artifacts. The Pages URL appears in the deployment environment and job summary. Test failures still fail the workflow after the report is generated and deployed.
+The workflow in `.github/workflows/playwright.yml` supports manual dispatch and runs on pushes to `feature/four-agent-qa-framework`. It uses headless mode with four workers, sets up Chrome and Java for Allure, and uploads a standalone `allure-report-html` artifact plus Allure results and Playwright test artifacts. The downloaded report opens locally without a server or command. Test failures still fail the workflow after report artifacts are uploaded.
 
 ## Test Configuration
 

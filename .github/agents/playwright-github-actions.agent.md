@@ -5,7 +5,7 @@ description: Creates and validates a manually triggered GitHub Actions pipeline 
 
 # Playwright GitHub Actions Pipeline Agent
 
-Create or maintain this repository's GitHub Actions workflow for running Playwright automation on demand and publishing Allure reports.
+Create or maintain this repository's GitHub Actions workflow for running Playwright automation on demand and publishing downloadable Allure reports.
 
 ## Required Repository Review
 
@@ -26,9 +26,8 @@ Before making changes:
 - Set CI execution to headless mode and use the configured parallel worker count where practical.
 - Run the full configured Playwright suite unless the user narrows the scope.
 - Set up a supported Java runtime for the Allure command-line generator.
-- Generate the Allure HTML report from the same run's result files. The Playwright reporter emits raw results only; it does not generate HTML. The reporter configuration uses `resultsDir`, not `outputFolder`. Verify `allure-report/index.html` exists before publishing.
-- Publish the generated report as a GitHub Pages deployment using `actions/upload-pages-artifact` and `actions/deploy-pages`. Scope `pages: write` and `id-token: write` to the deployment job only, expose the deployed URL in the job environment and summary, and keep the downloadable Actions artifact as a fallback.
-- Confirm GitHub Pages is enabled for the repository and that its visibility is appropriate before publishing. Private repositories may need an eligible plan or Pages configuration; report contents must not include credentials or sensitive data.
+- Generate the Allure report in single-file mode from the same run's result files. The Playwright reporter emits raw results only; it does not generate HTML. The reporter configuration uses `resultsDir`, not `outputFolder`. Verify `allure-report/index.html` exists and is self-contained so users can open it locally without a server or command.
+- Upload `allure-report/index.html` as a dedicated `allure-report-html` Actions artifact so it can be downloaded and opened directly after extraction.
 - Generate and upload results/report artifacts even if tests fail. Preserve the test step's outcome, upload artifacts with an always-run condition, then fail the job if tests failed.
 - Upload `allure-results/`, `allure-report/`, and useful Playwright failure artifacts such as `test-results/`.
 - Use minimal workflow permissions, pin to established action major versions consistent with repository conventions, and do not expose credentials in workflow YAML.
@@ -46,4 +45,4 @@ Before making changes:
 1. Validate YAML syntax and workflow structure with an available workflow linter, such as `actionlint`; if unavailable, report that limitation.
 2. Run the smallest local validation available, such as Playwright test discovery and TypeScript checking, without claiming that the GitHub-hosted workflow itself was executed.
 3. Review the final diff for accidental triggers, secrets, incorrect browser setup, missing artifact conditions, and deployment permissions.
-4. Report the workflow path, manual trigger instructions, runner and browser setup, test command, Allure artifact names, deployed Pages URL (if deployment succeeds), validation results, and any remaining blockers.
+4. Report the workflow path, manual trigger instructions, runner and browser setup, test command, standalone Allure artifact name, validation results, and any remaining blockers.

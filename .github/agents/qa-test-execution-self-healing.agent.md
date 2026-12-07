@@ -72,9 +72,9 @@ The Playwright Allure reporter writes raw result files only; it does not generat
 
 After every completed test run, including runs with failed tests:
 
-1. Generate the HTML report from the configured Allure results directory. Use `npm run report:gen` for the default `allure-results` directory.
-2. If the results directory contains older executions, use a fresh directory by setting `ALLURE_RESULTS_DIR` before running Playwright, then generate from that same directory with `npx allure generate <results-directory> --clean -o allure-report`. Do not present a cumulative report as results for only the latest run.
-3. Verify the command succeeds and `allure-report/index.html` has been created or updated.
+1. Generate a standalone HTML report from the configured Allure results directory. Use `npm run report:gen` for the default `allure-results` directory; it generates `allure-report/index.html` in single-file mode.
+2. If the results directory contains older executions, use a fresh directory by setting `ALLURE_RESULTS_DIR` before running Playwright, then generate from that same directory with `npx allure generate <results-directory> --clean --single-file -o allure-report`. Do not present a cumulative report as results for only the latest run.
+3. Verify the command succeeds and `allure-report/index.html` has been created or updated as a self-contained HTML file. It must open directly in a browser without `allure open` or another local server.
 4. Confirm the report summary reflects the completed run before reporting it as generated.
 5. If report generation fails, capture the exact error and report the blocker. The Allure CLI requires a working Java runtime; do not claim a report was generated when the CLI fails.
 
