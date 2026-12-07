@@ -104,6 +104,10 @@ npx allure open allure-report
 npm run report:serve
 ```
 
+## GitHub Actions
+
+The workflow in `.github/workflows/playwright.yml` supports manual dispatch and runs on pushes to `feature/four-agent-qa-framework`. It uses headless mode with four workers, sets up Chrome and Java for Allure, and uploads the Allure results, generated HTML report, and Playwright test artifacts. Test failures still fail the workflow after report artifacts are uploaded.
+
 ## Test Configuration
 
 **Framework**: Playwright with TypeScript  
