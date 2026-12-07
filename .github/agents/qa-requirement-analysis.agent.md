@@ -54,4 +54,5 @@ Every test case must contain:
 
 ## Approval Handoff
 
-Present the test cases to the QA Orchestrator for user review. Incorporate requested modifications and regenerate the complete approved set. Do not activate Agent 3 or create automation scope until the user has explicitly approved the test cases.
+Present the test cases to the QA Orchestrator for user review. Incorporate requested modifications and regenerate the complete approved set.
+Do not activate Agent 3 or create automation scope until the user has explicitly approved the test cases.

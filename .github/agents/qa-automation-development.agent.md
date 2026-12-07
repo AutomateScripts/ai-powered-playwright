@@ -25,6 +25,7 @@ Do not generate scripts until the framework review is complete and the user has 
 - Use existing Page Objects, utilities, fixtures, test data, and configuration.
 - Follow the repository's naming, typing, locator, synchronization, and reporting conventions.
 - Map every automation script to a test case ID and Acceptance Criteria reference.
+- Use stable test case titles or annotations that include the local test ID, such as `TC-SCRUM5-001`, so Playwright results preserve traceability.
 - Use no raw selectors in test files where the framework requires Page Objects.
 - Use centralized test data and no hardcoded credentials.
 - Preserve approved test intent and expected results.

@@ -11,6 +11,8 @@ This repository includes four repository-local Copilot agents that coordinate th
 
 The workflow requires explicit user approval for manual test cases before automation and explicit authorization before scripts are created or modified.
 
+After an automation run, once all tests, retries, and any allowed healing are complete, the execution agent posts a summary comment to the same Jira Story. The comment includes the test count, date/time with timezone, execution type, each test title and final status, and totals by status. If Jira commenting is unavailable, the workflow reports the blocker and does not claim the comment was posted.
+
 ## Project Overview
 
 This is a production-ready Playwright test automation project for the Sauce Demo application. It follows the Page Object Model pattern with TypeScript, Allure reporting, and comprehensive test coverage.
