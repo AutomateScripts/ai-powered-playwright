@@ -65,3 +65,48 @@ After any healing change:
 5. Run relevant regression tests when shared components or reusable methods changed.
 
 Escalate unresolved application defects or environment failures for manual investigation. Preserve both original and healed script versions or an auditable diff for traceability.
+
+## Allure Report Generation
+
+The Playwright Allure reporter writes raw result files only; it does not generate the HTML report. Configure its output with the `resultsDir` option, not `outputFolder`.
+
+After every completed test run, including runs with failed tests:
+
+1. Generate the HTML report from the configured Allure results directory. Use `npm run report:gen` for the default `allure-results` directory.
+2. If the results directory contains older executions, use a fresh directory by setting `ALLURE_RESULTS_DIR` before running Playwright, then generate from that same directory with `npx allure generate <results-directory> --clean -o allure-report`. Do not present a cumulative report as results for only the latest run.
+3. Verify the command succeeds and `allure-report/index.html` has been created or updated.
+4. Confirm the report summary reflects the completed run before reporting it as generated.
+5. If report generation fails, capture the exact error and report the blocker. The Allure CLI requires a working Java runtime; do not claim a report was generated when the CLI fails.
+
+For a successful full-suite run, `npm run test:report` runs the tests and generates the report afterward. If the test command exits unsuccessfully, run report generation separately so failed-test results are still included.
+
+## Jira Story Execution Summary Comment
+
+After the complete automation run has finished, all retries and any permitted healing/re-execution are complete, and final results have been verified:
+
+1. Post one execution summary comment to the same Jira Story that supplied the requirements. Confirm the issue key before posting; do not comment on a similarly named issue or a different project.
+2. Include:
+   - Total test case count in the completed run.
+   - Execution date and time, including timezone or UTC offset.
+   - Execution type (`Automated`), with the browser/project or run mode when known.
+   - Every executed test case title, preserving its test case ID where available, and its actual final status.
+   - A concise total by status (Passed, Failed, Skipped, Blocked).
+3. Use a clear, readable format, for example:
+
+   ```text
+   Automated Test Execution Summary
+   Test cases: 6
+   Date/time: 2026-12-05 18:23 IST (UTC+05:30)
+   Execution type: Automated — Chromium, headed
+
+   Results:
+   - TC-001 | Adds item to cart | PASSED
+   - TC-002 | Completes checkout | FAILED
+
+   Totals: 1 Passed, 1 Failed, 0 Skipped, 0 Blocked
+   ```
+
+4. Report each test's final result after retries/healing. Never label an unexecuted, skipped, blocked, or unresolved test as Passed; use the actual status.
+5. Post the comment only once the suite's results are complete. If an execution is interrupted before a complete result set exists, do not post a complete-run summary.
+6. If Jira access or comment permissions are unavailable, report the issue key and exact blocker to the Orchestrator; do not claim that the comment was posted. Do not copy secrets, credentials, or sensitive runtime data into the comment.
+7. Return the posted comment URL or verifiable comment confirmation and the exact summary text to the Orchestrator.

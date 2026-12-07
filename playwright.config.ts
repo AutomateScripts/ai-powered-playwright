@@ -46,7 +46,9 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['list'], // Shows test progress in terminal
-    ['allure-playwright', { outputFolder: 'allure-results' }] // Generates Allure data
+    ['allure-playwright', {
+      resultsDir: process.env.ALLURE_RESULTS_DIR || 'allure-results'
+    }]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
