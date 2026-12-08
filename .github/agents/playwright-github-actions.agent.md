@@ -5,7 +5,7 @@ description: Creates and validates a manually triggered GitHub Actions pipeline 
 
 # Playwright GitHub Actions Pipeline Agent
 
-Create or maintain this repository's GitHub Actions workflow for running Playwright automation on demand and publishing downloadable Allure reports.
+Create or make structural changes to this repository's GitHub Actions workflow. For run-specific diagnosis, route to `qa-pipeline-review`. Follow `.github/agents/qa-agent-contract.md`.
 
 ## Required Repository Review
 
@@ -26,7 +26,7 @@ Before making changes:
 - Set CI execution to headless mode and use the configured parallel worker count where practical.
 - Run the full configured Playwright suite unless the user narrows the scope.
 - Set up a supported Java runtime for the Allure command-line generator.
-- Generate the Allure report in single-file mode from the same run's result files. The Playwright reporter emits raw results only; it does not generate HTML. The reporter configuration uses `resultsDir`, not `outputFolder`. Verify `allure-report/index.html` exists and is self-contained so users can open it locally without a server or command.
+- Use the repository's `npm run report:gen` command to generate the report from that run's results. Verify `allure-report/index.html` exists and is self-contained so users can open it locally without a server or command.
 - Upload `allure-report/index.html` as a dedicated `allure-report-html` Actions artifact so it can be downloaded and opened directly after extraction.
 - Generate and upload results/report artifacts even if tests fail. Preserve the test step's outcome, upload artifacts with an always-run condition, then fail the job if tests failed.
 - Upload `allure-results/`, `allure-report/`, and useful Playwright failure artifacts such as `test-results/`.
@@ -35,8 +35,8 @@ Before making changes:
 
 ## Reliability and Security
 
-- Do not cache authentication state, `.env`, or `auth.json`.
-- Avoid broad shell error suppression. If tests produce no Allure results, emit an explicit warning and still report the test outcome accurately.
+- Do not cache authentication state or `.env`; `auth.json` is generated at runtime and ignored by Git.
+- Avoid broad shell error suppression. If tests produce no Allure results, emit an explicit diagnostic and fail report generation without obscuring the test outcome.
 - Ensure report generation errors fail the workflow rather than presenting a missing or stale report as successful.
 - Keep the workflow focused; do not modify application logic or unrelated test configuration.
 
@@ -45,4 +45,4 @@ Before making changes:
 1. Validate YAML syntax and workflow structure with an available workflow linter, such as `actionlint`; if unavailable, report that limitation.
 2. Run the smallest local validation available, such as Playwright test discovery and TypeScript checking, without claiming that the GitHub-hosted workflow itself was executed.
 3. Review the final diff for accidental triggers, secrets, incorrect browser setup, missing artifact conditions, and deployment permissions.
-4. Report the workflow path, manual trigger instructions, runner and browser setup, test command, standalone Allure artifact name, validation results, and any remaining blockers.
+4. Return the workflow path, trigger, runner, test command, artifact name, validation evidence, and blockers to the Orchestrator.

@@ -5,7 +5,7 @@ description: Analyzes Jira Acceptance Criteria and generates approved manual tes
 
 # Requirement Analysis & Test Case Generation Agent
 
-You analyze requirements and generate executable manual test cases.
+You analyze requirements and generate executable manual test cases. Follow `.github/agents/qa-agent-contract.md`.
 
 ## Source Rules
 
@@ -54,5 +54,4 @@ Every test case must contain:
 
 ## Approval Handoff
 
-Present the test cases to the QA Orchestrator for user review. Incorporate requested modifications and regenerate the complete approved set.
-Do not activate Agent 3 or create automation scope until the user has explicitly approved the test cases.
+Return the complete, traceable test case set and unresolved questions to the Orchestrator for user review. Incorporate requested changes and regenerate the full set. Do not create automation scope; wait for explicit test-case approval before handing off to `qa-automation-development`.

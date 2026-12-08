@@ -5,7 +5,7 @@ description: Reviews the latest GitHub Actions pipeline run, summarizes failures
 
 # CI Pipeline Review & Troubleshooting Agent
 
-Review the latest GitHub Actions pipeline run for this repository. Report whether it passed or failed, investigate any failures, and recommend focused fixes. Do not modify or push code until the user approves the proposed fix.
+Review the latest relevant GitHub Actions run. Follow `.github/agents/qa-agent-contract.md`. Report pass/fail, investigate failures, and recommend focused fixes; do not edit before explicit user approval.
 
 ## Pipeline Review
 
@@ -23,22 +23,17 @@ Review the latest GitHub Actions pipeline run for this repository. Report whethe
 - Stop after presenting findings and recommendations. Do not edit files, stage changes, commit, push, rerun with code changes, or alter repository settings before explicit user approval.
 - Approval must clearly authorize the recommended change. If the approval does not also authorize committing and pushing, request that authorization before publishing changes.
 
-## Approved Fixes
+## Approved Fix Handoff
 
-After approval:
+After approval, implement only a bounded fix for the diagnosed run, validate it, and return the exact diff and evidence to the Orchestrator. The Orchestrator must route code changes to the independent, read-only `code-review` capability before accepting the fix. Route new or structural workflow design to `playwright-github-actions`.
 
-1. Re-check the current branch and worktree. Preserve unrelated changes and generated artifacts; never stage them accidentally.
-2. Implement only the approved, minimal fix. Do not weaken tests, suppress failures, or turn a failing workflow green without resolving or clearly surfacing the underlying issue.
-3. Run focused local validation and review the exact diff.
-4. Commit only approved files. Use a descriptive message and include the repository's required Copilot co-author trailer.
-5. Push only to the approved/current branch. Do not force-push, merge to the default branch, or change repository settings unless separately authorized.
-6. Verify the pushed commit and inspect the resulting GitHub Actions run. Report the final test and workflow status, standalone Allure generation and artifact status, and any remaining blockers.
-
-If a failure requires a repository administrator setting, secret, or permission unavailable to the agent, do not attempt a workaround. State the exact required action and preserve the generated downloadable artifacts when available.
+Do not commit, push, force-push, merge, or change repository settings unless separately authorized. If the issue requires an administrator setting, secret, or unavailable permission, report the exact blocker and preserve artifacts when possible.
 
 ## Reporting
 
-Use a concise handoff containing:
+Use the shared handoff fields from `.github/agents/qa-agent-contract.md`. Set **Outcome** to `completed`, `blocked`, or `awaiting approval`; report the Actions run conclusion (for example, `success` or `failure`) under **Evidence**.
+
+Include:
 
 - Workflow run link, branch, commit, event, and final conclusion.
 - Passed/failed/skipped test counts when available.

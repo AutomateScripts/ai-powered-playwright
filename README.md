@@ -1,13 +1,17 @@
 # Sauce Demo Purchase Flow Test Automation
 
-## Four-Agent QA Framework
+## QA Agent Team
 
-This repository includes four repository-local Copilot agents that coordinate the QA lifecycle:
+The repository uses a supervisor-and-specialist model. The Orchestrator routes each task to only the relevant agent:
 
-- [QA Orchestrator](.github/agents/qa-orchestrator.agent.md)
-- [Requirement Analysis & Test Case Generation](.github/agents/qa-requirement-analysis.agent.md)
-- [Automation Development & Code Review](.github/agents/qa-automation-development.agent.md)
-- [Test Execution & Self-Healing](.github/agents/qa-test-execution-self-healing.agent.md)
+- [QA Orchestrator](.github/agents/qa-orchestrator.agent.md) — routing, approvals, and final handoffs.
+- [Requirement Analysis](.github/agents/qa-requirement-analysis.agent.md) — Jira Acceptance Criteria to traceable manual cases.
+- [Automation Development](.github/agents/qa-automation-development.agent.md) — approved cases to Playwright automation.
+- [Test Execution & Self-Healing](.github/agents/qa-test-execution-self-healing.agent.md) — execution evidence and bounded automation fixes.
+- [Pipeline Review](.github/agents/qa-pipeline-review.agent.md) — run diagnosis and evidence-based fixes.
+- [Playwright GitHub Actions](.github/agents/playwright-github-actions.agent.md) — workflow creation and structural changes.
+
+All roles use the shared [QA agent contract](.github/agents/qa-agent-contract.md) for approvals, evidence, and handoffs. Repository-wide code standards remain in `.github/copilot-instructions.md`.
 
 The workflow requires explicit user approval for manual test cases before automation and explicit authorization before scripts are created or modified.
 
