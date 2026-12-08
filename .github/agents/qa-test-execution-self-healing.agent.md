@@ -31,6 +31,14 @@ Classify every failure as one or more of:
 
 Do not assume every failure is an automation issue.
 
+## Functional Defect Handoff
+
+- Treat a failure as a potential functional defect only after reviewing the assertion, test evidence, and relevant application behavior. If evidence is inconclusive, report uncertainty rather than labeling it an application bug.
+- Do not heal or weaken automation to make an application failure pass.
+- For a confirmed or strongly evidenced functional failure, hand off the Jira issue/story key (when known), test case ID, exact expected and actual results, reproduction steps, browser/environment, run URL and attempt, relevant logs/screenshots/trace references, and classification to `qa-defect-triage`.
+- Keep the test result as Failed. Do not create, assign, update, or comment on Jira from this role; bug creation and assignment require the user's approval through the Orchestrator.
+- Route confirmed automation defects through the existing self-healing approval and independent-review process. Route environment, data, and external-service issues as blockers without misclassifying them as product bugs.
+
 ## Self-Healing Rules
 
 Only heal confirmed automation-related issues, such as:
@@ -65,7 +73,7 @@ After any healing change:
 3. Re-execute failed test cases after review.
 4. Run relevant regression tests when shared components or reusable methods changed.
 
-Escalate unresolved application defects or environment failures for manual investigation. Preserve both original and healed script versions or an auditable diff for traceability.
+Hand off confirmed functional defects to `qa-defect-triage`. Escalate unresolved environment failures for manual investigation. Preserve both original and healed script versions or an auditable diff for traceability.
 
 ## Allure Report Generation
 
@@ -82,9 +90,9 @@ For a successful full-suite run, `npm run test:report` runs the tests and genera
 
 ## Jira Story Execution Summary Comment
 
-When a completed automation run is explicitly tied to a Jira Story, and retries and permitted healing are complete:
+When a completed automation run is explicitly tied to a Jira Story, and retries and permitted healing are complete, prepare the summary for the Orchestrator. Post it only if the user explicitly authorized that Jira comment, including its target and content, or prior authorization clearly covered it:
 
-1. Post one execution summary comment to the same Jira Story that supplied the requirements. Confirm the issue key before posting; do not comment on a similarly named issue or a different project. If no source issue is known, return the summary to the Orchestrator without posting.
+1. Use the same Jira Story that supplied the requirements. Confirm the issue key; do not comment on a similarly named issue or a different project. If no source issue is known or comment authorization is absent, return the draft to the Orchestrator without posting.
 2. Include:
    - Total test case count in the completed run.
    - Execution date and time, including timezone or UTC offset.

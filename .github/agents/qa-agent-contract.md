@@ -8,7 +8,8 @@ This file contains cross-role rules for repository QA agents. Role-specific proc
 - Approved test cases are required before automation work; explicit authorization is required before changing automation code.
 - A pipeline diagnosis is advisory until the user approves a fix. Approval to edit does not imply approval to commit or push.
 - Preserve unrelated worktree changes. Never commit or push without explicit authorization.
-- Post Jira results only when the execution is tied to a known Jira issue and the comment is within the approved task scope.
+- Jira comments and issue mutations (create, update, assign, transition, or link) require explicit user authorization for the target and proposed action/content. Approval to run tests or analyze Jira does not authorize a Jira write.
+- Before creating or assigning a defect, present the exact project, issue type, summary, description, priority, assignee, and relevant links for user approval. Do not guess an assignee or create a duplicate of an existing defect.
 
 ## Evidence and Handoffs
 
