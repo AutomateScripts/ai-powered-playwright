@@ -47,7 +47,7 @@ pages/                            Page Object Models
   order-confirmation.page.ts
   products.page.ts
 tests/
-  saucedemo-scrum-5.spec.ts       SCRUM-5 purchase flow test cases
+  saucedemo-scrum-10.spec.ts      SCRUM-10 purchase flow test cases
 data/
   test-data.json                  Checkout data
 global-setup.ts                   Authenticates and saves runtime storage state
@@ -93,4 +93,8 @@ The report is generated locally and is not committed. CI uploads a downloadable 
 
 ## GitHub Actions
 
-The workflow in `.github/workflows/playwright.yml` runs on pushes to `feature/four-agent-qa-framework` and supports manual dispatch. It uses a GitHub-hosted Ubuntu runner, Chrome, Java for Allure, and headless Chromium tests. It uploads the standalone HTML report and test artifacts, including when tests fail.
+The workflow in `.github/workflows/playwright.yml` runs the full Playwright suite on pull requests targeting `main` and supports manual dispatch. It runs again when a PR is updated, cancelling any older in-progress run for that PR so the latest commit determines the check result.
+
+The active `main` branch ruleset requires the `test` status check. A failed, cancelled, or missing required check blocks merging.
+
+The workflow uses a GitHub-hosted Ubuntu runner, Chrome, Java for Allure, and headless Chromium tests. It uploads the standalone HTML report and test artifacts, including when tests fail.
