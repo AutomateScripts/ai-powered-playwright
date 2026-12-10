@@ -1,4 +1,6 @@
-# SauceDemo Playwright QA
+# ai-powered-playwright
+
+## SauceDemo Playwright QA
 
 This repository contains TypeScript/Playwright tests for the SauceDemo purchase flow, using Page Objects, shared test data, and Allure reporting.
 
