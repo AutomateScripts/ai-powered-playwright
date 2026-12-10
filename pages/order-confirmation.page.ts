@@ -6,7 +6,7 @@ export class OrderConfirmationPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.confirmationMessage = this.page.getByText(/Thank you for your order!/i);
+    this.confirmationMessage = this.page.locator('.complete-header');
   }
 
   async getConfirmationMessage(): Promise<string> {
