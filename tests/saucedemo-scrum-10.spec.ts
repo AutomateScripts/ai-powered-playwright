@@ -72,7 +72,7 @@ test.describe('SCRUM-10 - Purchase Sauce Labs Backpack successfully', () => {
 
     await checkoutPage.completeOrder();
     expect(await new OrderConfirmationPage(page).getConfirmationMessage()).toBe(
-      'Thank you for your order!test'
+      'Thank you for your order!'
     );
   });
 
@@ -121,7 +121,7 @@ test.describe('SCRUM-10 - Purchase Sauce Labs Backpack successfully', () => {
     const checkoutPage = await reachCheckoutReview(page);
     await checkoutPage.completeOrder();
     expect(await new OrderConfirmationPage(page).getConfirmationMessage()).toBe(
-      'Thank you for your order!test'
+      'Thank you for your order!'
     );
   });
 });
