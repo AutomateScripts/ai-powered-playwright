@@ -4,8 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "allure:clean": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "pretest": "npm run allure:clean",
     "test": "npx playwright test",
+    "pretest:scrum5": "npm run allure:clean",
     "test:scrum5": "npx playwright test tests/saucedemo-scrum-5.spec.ts --project=chromium",
+    "pretest:scrum10": "npm run allure:clean",
+    "test:scrum10": "npx playwright test tests/saucedemo-scrum-10.spec.ts --project=chromium",
     "test:report": "npm test && npm run report:gen",
     "report:serve": "npx allure serve allure-results",
     "report:gen": "npx allure generate allure-results --clean --single-file -o allure-report",

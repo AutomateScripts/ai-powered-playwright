@@ -48,7 +48,7 @@ export default defineConfig({
     ['list'], // Shows test progress in terminal
     ['allure-playwright', {
       resultsDir: process.env.ALLURE_RESULTS_DIR || 'allure-results'
-    }]
+    }],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

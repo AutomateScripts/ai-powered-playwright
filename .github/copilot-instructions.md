@@ -1444,18 +1444,23 @@ Every generated solution should satisfy this checklist:
 # Run all tests
 npm test
 
-# Run specific test file
-npx playwright test tests/saucedemo-checkout.spec.ts
+# Run the SCRUM-5 suite
+npm run test:scrum5
+
+# Run a specific test file
+npm test -- tests/saucedemo-checkout.spec.ts
 
 # Run in headed mode
-npx playwright test --headed
+npm test -- --headed
 
 # Run with specific browser
-npx playwright test --project=chromium
+npm test -- --project=chromium
 
 # Generate and view report
 npm run report:gen && npm run report:open
 ```
+
+The npm test commands clear the default `allure-results/` directory before each run. If you invoke Playwright directly with `npx` or set `ALLURE_RESULTS_DIR`, clear the corresponding results directory first to avoid combining old and new results.
 
 ### Debugging
 
