@@ -1,0 +1,97 @@
+name: Playwright Tests
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ opened, synchronize, reopened, ready_for_review ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      CI: 'true'
+      HEADED_MODE: 'false'
+      PARALLEL_WORKERS: '4'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Java for Allure
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install dependencies
+        id: dependencies
+        run: npm ci
+
+      - name: Install Playwright system dependencies
+        run: npx playwright install-deps chromium
+
+      - name: Clear previous Allure results
+        run: rm -rf allure-results allure-report
+
+      - name: Run Playwright tests
+        id: tests
+        run: npx playwright test --project=chromium
+        continue-on-error: true
+
+      - name: Generate Allure report
+        id: generate_allure
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          if [ -d allure-results ] && find allure-results -type f -print -quit | grep -q .; then
+            npm run report:gen
+            test -s allure-report/index.html
+          else
+            echo "::error::No Allure results were produced; cannot generate the HTML report."
+            exit 1
+          fi
+
+      - name: Upload standalone Allure HTML report
+        if: always() && steps.generate_allure.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-html
+          path: allure-report/index.html
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload test and Allure artifacts
+        if: always() && steps.dependencies.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-and-allure-reports
+          path: |
+            allure-results/
+            allure-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail workflow if tests failed
+        if: steps.tests.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,33 @@
+{
+  "name": "playwrightautomationwithai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "allure:clean": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
+    "pretest": "npm run allure:clean",
+    "test": "npx playwright test",
+    "pretest:scrum5": "npm run allure:clean",
+    "test:scrum5": "npx playwright test tests/saucedemo-scrum-5.spec.ts --project=chromium",
+    "pretest:scrum10": "npm run allure:clean",
+    "test:scrum10": "npx playwright test tests/saucedemo-scrum-10.spec.ts --project=chromium",
+    "test:report": "npm test && npm run report:gen",
+    "report:serve": "npx allure serve allure-results",
+    "report:gen": "npx allure generate allure-results --clean --single-file -o allure-report",
+    "report:open": "npx allure open allure-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9",
+    "allure-commandline": "^2.40.0",
+    "allure-playwright": "^3.7.2",
+    "typescript": "^7.0.2"
+  }
+}
